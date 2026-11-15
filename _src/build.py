@@ -8,7 +8,7 @@
 生成された HTML を直接書き換えず、原稿を直してこのスクリプトを回すこと。
 本文の断片は一字も変えずに差し込む。ここで足すのは枠（ナビ・見出し・ラベル）だけ。
 """
-import sys, re, json, html, shutil, hashlib, pathlib
+import sys, re, json, html, shutil, hashlib, pathlib, datetime, zoneinfo
 
 SRC = pathlib.Path(__file__).resolve().parent
 REPO = SRC.parent
@@ -19,6 +19,9 @@ SITE = 'https://minerva-kusano.github.io/kusano-profile/'
 BASE = SITE + ('' if not PREVIEW else OUT.relative_to(REPO).as_posix() + '/')
 OGP = SITE + 'OGP.png'
 GA_ID = 'G-07SRBBH1TL'
+# 最終更新日は、生成した日（日本時間）を自動で入れる
+_d = datetime.datetime.now(zoneinfo.ZoneInfo('Asia/Tokyo'))
+UPDATED = f'最終更新：{_d.year}年{_d.month}月{_d.day}日'
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScdKtvg4ISGJMq74NKJ5n2lgfdLni5r_qtwsBBkKr1AJlvNTw/viewform?usp=header'
 
 DATA = json.loads((SRC / 'data/books.json').read_text(encoding='utf-8'))
@@ -270,7 +273,7 @@ gtag('config', '{GA_ID}');
 <footer class="site-foot">
   {nav(R, foot=True)}
   {c('top/disclaimer.html')}
-  <div>{c('top/updated.txt')}</div>
+  <div>{UPDATED}</div>
 </footer>
 </div>
 <script src="{R}assets/site.js?v={CSS_V}"></script>
