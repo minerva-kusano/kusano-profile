@@ -25,6 +25,7 @@ UPDATED = f'最終更新：{_d.year}年{_d.month}月{_d.day}日'
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScdKtvg4ISGJMq74NKJ5n2lgfdLni5r_qtwsBBkKr1AJlvNTw/viewform?usp=header'
 
 DATA = json.loads((SRC / 'data/books.json').read_text(encoding='utf-8'))
+MUSIC = json.loads((SRC / 'data/music.json').read_text(encoding='utf-8'))['tracks']
 BOOKS, LABELS, T = DATA['books'], DATA['labels'], DATA['titles']
 
 
@@ -78,6 +79,15 @@ NEW = {
     },
     'desc_book': '{author}『{title}』（ミネルヴァ書房）。担当編集者による紹介。',
     'desc_piece': '{title}（草野善太）',
+    # 曲（2026年12月）
+    'lyrics_link': '歌詞 →',
+    'lyrics_head': '歌詞',
+    'credits_head': 'Credits',
+    'back_top': '← トップへ',
+    'desc_track': '「{title}」（{kicker}）の歌詞とクレジット。',
+    'play': '再生',
+    'pause': '一時停止',
+    'seek': '再生位置',
 }
 
 # ---------------------------------------------------------------- 小道具
@@ -295,6 +305,75 @@ def row(href, title, kind=None, note=None, child=False):
     k = f'<span class="kind">{kind}</span>' if kind else ''
     n = f'<span class="note">{note}</span>' if note else ''
     return f'<li{" class=\"child\"" if child else ""}><a href="{href}">{k}<span class="t">{title}</span>{n}</a></li>'
+
+
+# ---------------------------------------------------------------- 曲
+# 音源はリポジトリ直下の music/ にだけ置く（仮置き版も同じ音源を参照する。写しを作らない）
+def root_r(R):
+    return R + ('../' * len(OUT.relative_to(REPO).parts) if PREVIEW else '')
+
+
+def fmt_time(sec):
+    sec = int(sec)
+    return f'{sec // 60}:{sec % 60:02d}'
+
+
+PLAY_ICON = ('<svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>'
+             '<svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z" fill="currentColor"/></svg>')
+
+
+def check_audio(t):
+    f = REPO / t['audio']
+    assert f.exists(), f'音源がありません: {f}'
+    h = hashlib.sha256(f.read_bytes()).hexdigest()
+    assert h == t['audio_sha256'], f'音源が台帳と違います（書き換えられた可能性）: {f}'
+
+
+def track_block(t, R, link=True):
+    w, h = t['cover_size']
+    more = f'<a class="track-more" href="{R}music/{t["slug"]}/">{NEW["lyrics_link"]}</a>' if link else ''
+    return f'''<div class="track" data-duration="{t['duration']}">
+<div class="track-art"><img src="{R}{t['cover']}" alt="{esc(t['cover_alt'])}" width="{w}" height="{h}"></div>
+<div class="track-body">
+<div class="track-kicker">{esc(t['kicker'])}</div>
+<div class="track-title">{esc(t['title'])}</div>
+<div class="track-credit">{esc(t['credit_short'])}</div>
+<div class="track-ctrl">
+<button class="track-play" type="button" aria-label="{NEW['play']}" data-play="{NEW['play']}" data-pause="{NEW['pause']}">{PLAY_ICON}</button>
+<input class="track-seek" type="range" min="0" max="{int(t['duration'])}" step="1" value="0" aria-label="{NEW['seek']}">
+<span class="track-time">0:00 / {fmt_time(t['duration'])}</span>
+</div>
+{more}
+</div>
+<audio preload="none" src="{root_r(R)}{t['audio']}"></audio>
+</div>'''
+
+
+def lyrics_html(t):
+    text = c(t['lyrics'])
+    stanzas = [s for s in text.split('\n\n') if s.strip()]
+    return '<div class="lyrics">\n' + '\n'.join('<p>' + '<br>'.join(esc(l) for l in s.split('\n')) + '</p>' for s in stanzas) + '\n</div>'
+
+
+def build_music():
+    R = '../../'
+    for t in MUSIC:
+        check_audio(t)
+        rows = ''.join(f'<div class="cr-row"><span class="cr-role">{esc(a)}</span><span class="cr-name">{esc(b)}</span></div>' for a, b in t['credits'])
+        body = f'''<article class="musicpage">
+{head(t['title'], f'<span class="kind">{esc(t["kicker"])}</span>')}
+{track_block(t, R, link=False)}
+<section class="part" id="lyrics">
+<h2>{NEW['lyrics_head']}</h2>
+{lyrics_html(t)}
+</section>
+<section class="part" id="credits">
+<h2>{NEW['credits_head']}</h2>
+<div class="credits">{rows}</div>
+</section>
+<p class="back"><a href="../../">{NEW['back_top']}</a></p>
+</article>'''
+        page(f'music/{t["slug"]}/', t['title'], NEW['desc_track'].format(title=t['title'], kicker=t['kicker']), body)
 
 
 # ---------------------------------------------------------------- 編集の章
@@ -621,6 +700,7 @@ def build_top():
 <div class="intro-left">
 {c('top/lead.html')}
 {box}
+{''.join(track_block(t, '') for t in MUSIC if t.get('on_top'))}
 </div>
 <div class="profile-card">
 <div class="profile-img"><img src="assets/img/profile.jpg" alt="草野善太" width="800" height="535"></div>
@@ -706,7 +786,7 @@ def build_top():
 
 # ---------------------------------------------------------------- 書き出し
 def main():
-    build_top(); build_books(); build_editing(); build_about(); build_writing()
+    build_top(); build_books(); build_editing(); build_about(); build_writing(); build_music()
     if PREVIEW and OUT.exists():
         shutil.rmtree(OUT)
     for path, doc in PAGES.items():

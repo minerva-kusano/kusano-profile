@@ -68,3 +68,40 @@ function toggleAll(btn){
     }
   };
 })();
+
+/* ---- 曲のプレイヤー（2026年12月）----
+   <audio preload="none"> を独自の操作部で動かす。再生ボタンを押すまで音源は読み込まない。
+   計測（GA4）はしない。 */
+(function(){
+  function fmt(s){ s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  document.querySelectorAll('.track').forEach(function(t){
+    var a = t.querySelector('audio'), btn = t.querySelector('.track-play'),
+        seek = t.querySelector('.track-seek'), time = t.querySelector('.track-time'),
+        total = parseFloat(t.getAttribute('data-duration')) || 0;
+    if (!a || !btn || !seek || !time) return;
+    function dur(){ return isFinite(a.duration) && a.duration > 0 ? a.duration : total; }
+    function paint(){
+      var d = dur(), cur = a.currentTime || 0;
+      seek.max = d; seek.value = cur;
+      seek.style.setProperty('--p', (d ? cur / d * 100 : 0) + '%');
+      time.textContent = fmt(cur) + ' / ' + fmt(d);
+    }
+    btn.addEventListener('click', function(){
+      if (a.paused) {
+        document.querySelectorAll('.track audio').forEach(function(x){ if (x !== a) x.pause(); });
+        var p = a.play(); if (p && p.catch) p.catch(function(){});
+      } else { a.pause(); }
+    });
+    a.addEventListener('play', function(){ t.classList.add('playing'); btn.setAttribute('aria-label', btn.getAttribute('data-pause')); });
+    a.addEventListener('pause', function(){ t.classList.remove('playing'); btn.setAttribute('aria-label', btn.getAttribute('data-play')); });
+    a.addEventListener('ended', function(){ a.currentTime = 0; paint(); });
+    a.addEventListener('timeupdate', paint);
+    a.addEventListener('loadedmetadata', paint);
+    seek.addEventListener('input', function(){
+      seek.style.setProperty('--p', (seek.value / (seek.max || 1) * 100) + '%');
+      time.textContent = fmt(seek.value) + ' / ' + fmt(dur());
+    });
+    seek.addEventListener('change', function(){ a.currentTime = parseFloat(seek.value); });
+    paint();
+  });
+})();

@@ -42,3 +42,8 @@ python3 _src/verify.py next  # 照合
 
 随想・編集後記・「牟言芻鳴」の文章は明朝（`.prose.mincho`）、入口・実務の文章・資料はゴシック（`.prose`）。
 長文は1行およそ40字、15px以上。
+
+## 曲
+
+台帳は `data/music.json`、歌詞は `content/music/`。音源（mp3）はリポジトリ直下の `music/` に加工せずに置く。
+詳しい決まりはリポジトリ直下の `CLAUDE.md` にある。

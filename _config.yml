@@ -1,0 +1,4 @@
+# GitHub Pages の設定
+# 作業の決まり（CLAUDE.md）は公開しない。サイトの中身には影響しない。
+exclude:
+  - CLAUDE.md

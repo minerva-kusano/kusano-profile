@@ -346,3 +346,54 @@ img{height:auto}
   .fig-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .fig-scroll>svg{min-width:600px}
 }
+
+/* ==========================================================
+   2026年12月：曲の掲載（トップの枠・歌詞のページ）
+   ========================================================== */
+.track{display:flex;gap:14px;align-items:stretch;padding:12px 0 0;border-top:1px solid #d0ccc5}
+.track-art{width:104px;flex-shrink:0}
+.track-art img{width:104px;height:104px;object-fit:cover;display:block;border:1px solid #d8d3ca}
+.track-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.track-kicker{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;font-size:10.5px;letter-spacing:0.12em;color:#888;line-height:1.6}
+.track-title{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:17px;font-weight:500;color:#1a1a1a;line-height:1.5;margin-top:1px}
+.track-credit{font-size:11px;color:#888;line-height:1.6;letter-spacing:0.02em}
+.track-ctrl{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.track-play{width:32px;height:32px;border-radius:50%;border:1px solid #1f5c20;background:transparent;color:#1f5c20;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
+.track-play:hover,.track.playing .track-play{background:#1f5c20;color:#fff}
+.track-play:focus-visible,.track-seek:focus-visible{outline:2px solid #1f5c20;outline-offset:2px}
+.track-play svg{width:12px;height:12px;display:block}
+.track-play .i-pause{display:none}
+.track.playing .track-play .i-play{display:none}
+.track.playing .track-play .i-pause{display:block}
+.track-seek{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:16px;background:transparent;cursor:pointer;margin:0;--p:0%}
+.track-seek::-webkit-slider-runnable-track{height:2px;background:linear-gradient(#1f5c20,#1f5c20) 0/var(--p) 100% no-repeat,#d0ccc5}
+.track-seek::-moz-range-track{height:2px;background:#d0ccc5}
+.track-seek::-moz-range-progress{height:2px;background:#1f5c20}
+.track-seek::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;border-radius:50%;background:#1f5c20;margin-top:-3.5px;border:none}
+.track-seek::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:#1f5c20;border:none}
+.track-time{font-family:'Noto Sans JP',sans-serif;font-size:11px;color:#777;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track-more{display:inline-block;align-self:flex-start;font-size:12px;color:#1f5c20;text-decoration:none;margin-top:8px}
+.track-more:hover{text-decoration:underline}
+
+.musicpage .track{border-top:none;padding-top:0;gap:20px}
+.musicpage .track-art,.musicpage .track-art img{width:150px;height:150px}
+.musicpage .track-kicker,.musicpage .track-title{display:none}
+.lyrics{max-width:40em}
+.lyrics p{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:15.5px;line-height:2.05;color:#2a2a2a;margin:0 0 1.6em}
+.lyrics p:last-child{margin-bottom:0}
+.credits{max-width:40em;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;letter-spacing:0.03em}
+.credits .cr-row{display:flex;gap:1.2em;align-items:baseline;padding:0.45rem 0;border-bottom:1px dotted #d0ccc5}
+.credits .cr-role{width:19em;flex-shrink:0;color:#888;text-transform:uppercase;font-size:11px;letter-spacing:0.1em}
+.credits .cr-name{color:#2a2a2a}
+
+@media (max-width:600px){
+  .track{gap:12px}
+  .track-art,.track-art img{width:84px;height:84px}
+  .musicpage .track-art,.musicpage .track-art img{width:112px;height:112px}
+  .lyrics p{font-size:15px}
+  .credits .cr-row{flex-direction:column;gap:0.1rem}
+  .credits .cr-role{width:auto}
+  /* スマホの基本情報カード：写真を縦に切り抜き、右の基本情報と高さを揃える（灰色の地を出さない） */
+  .profile-img{align-self:stretch;position:relative;min-height:120px;margin-bottom:0}
+  .profile-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 50%}
+}
