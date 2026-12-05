@@ -62,6 +62,7 @@ NEW = {
     'page_about': '来歴と関心',
     'page_writing': '文章と記録',
     'back_books': '← 担当書籍の一覧へ',
+    'no_cover': '書影準備中',
     'back_to': '← {}',
     'title_suffix': '｜草野善太｜書籍編集者ポートフォリオ',
     'desc': {
@@ -148,6 +149,10 @@ IMG = {  # 旧ファイル名 → (新ファイル名, 幅, 高さ)
     'shikumi-kenpogaku-cover.jpg': ('shikumi-kenpogaku-cover.jpg', 520, 737),
     'shikumi-kenpogaku-back.jpg': ('shikumi-kenpogaku-back.jpg', 520, 740),
     'shikumi-hogaku-cover.jpg': ('shikumi-hogaku-cover.jpg', 520, 738),
+    'shikumi-keizai-cover.jpg': ('shikumi-keizai-cover.jpg', 520, 738),
+    'shikumi-keizai-back.jpg': ('shikumi-keizai-back.jpg', 520, 738),
+    'sports-kenko-cover.jpg': ('sports-kenko-cover.jpg', 520, 738),
+    'sports-kenko-back.jpg': ('sports-kenko-back.jpg', 520, 737),
     'shikumi-hogaku-back.jpg': ('shikumi-hogaku-back.jpg', 520, 739),
 }
 
@@ -185,11 +190,12 @@ def tags(b):
 # 書籍の並びと区分（旧ページの順序のまま。区分「近刊」「シリーズ」は今回設けたもの）
 ORDER = {
     'published': ['mirai-shikou', 'shinka-shinrigaku'],
-    'soon': ['henyo-to-madoromi', 'law-login', 'shikumi-hogaku', 'shikumi-kenpogaku', 'spiritual-capital'],
+    'soon': ['henyo-to-madoromi', 'law-login', 'shikumi-hogaku', 'shikumi-kenpogaku',
+             'shikumi-keizai', 'sports-shakaigaku', 'spiritual-capital', 'sports-kenko'],
     'series': ['cultiva', 'mmc'],
 }
 GROUP = {s: g for g, ss in ORDER.items() for s in ss}
-SERIES_OF = {'law-login': 'cultiva', 'shikumi-hogaku': 'cultiva', 'shikumi-kenpogaku': 'cultiva'}
+SERIES_OF = {s: 'cultiva' for s in ('law-login', 'shikumi-hogaku', 'shikumi-kenpogaku', 'shikumi-keizai', 'sports-shakaigaku', 'sports-kenko')}
 
 
 def status_label(slug, short=True):
@@ -468,7 +474,7 @@ def build_editing():
 # ---------------------------------------------------------------- 担当書籍
 def book_li(R, slug, href):
     b = BOOKS[slug]
-    th = f'<span class="th">{img(R, b["covers"][0][0], b["covers"][0][1])}</span>' if b.get('covers') else ''
+    th = f'<span class="th">{img(R, b["covers"][0][0], b["covers"][0][1])}</span>' if b.get('covers') else ('<span class="th th-none"></span>' if 'biblio' in b and slug not in ('mmc',) and author(b) else '')
     so = f'<span class="series-of">{BOOKS[SERIES_OF[slug]]["title"]}</span>' if slug in SERIES_OF else ''
     if author(b):
         bib = '｜'.join(x for x in (author(b), date_line(b)) if x)
@@ -511,8 +517,8 @@ def build_books():
     R = '../../'
     for slug in ORDER['published'] + ORDER['soon']:
         b = BOOKS[slug]
-        dual = len(b['covers']) > 1
-        covers = ''.join(img(R, o, a, lazy=False) for o, a in b['covers'])
+        dual = len(b.get('covers', [])) > 1
+        covers = ''.join(img(R, o, a, lazy=False) for o, a in b.get('covers', []))
         series = ''
         crumbs = up
         if slug in SERIES_OF:
@@ -557,7 +563,7 @@ def build_books():
         body = f'''<article class="bookpage">
 {hd}
 <div class="book-top{' has-dual' if dual else ''}">
-<div class="book-cover{' dual' if dual else ''}">{covers}</div>
+{f'<div class="book-cover{" dual" if dual else ""}">{covers}</div>' if covers else ''}
 <div class="book-side">
 <div class="book-biblio">{b['biblio']}</div>
 {buy(b)}
@@ -690,10 +696,10 @@ def build_writing():
 def card(slug):
     b = BOOKS[slug]
     main, sub = split_title(b['title'])
-    o, a = b['covers'][0]
+    cv = img("", *b['covers'][0]) if b.get('covers') else f'<span class="cv-none">{NEW["no_cover"]}</span>'
     bs = f'<span class="bs">{sub}</span>' if sub else ''
     ba = '<br>'.join(x for x in (author(b), date_line(b)) if x)
-    return f'<a class="card" href="books/{slug}/"><span class="cv">{img("", o, a)}</span><span class="bt">{main}</span>{bs}<span class="ba">{ba}</span></a>'
+    return f'<a class="card" href="books/{slug}/"><span class="cv">{cv}</span><span class="bt">{main}</span>{bs}<span class="ba">{ba}</span></a>'
 
 
 def build_top():

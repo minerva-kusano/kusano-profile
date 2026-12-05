@@ -124,18 +124,6 @@
      "詳細後日"
     ],
     [
-     "しくみが見える経済学——身の回りから大局へ",
-     "詳細後日"
-    ],
-    [
-     "スポーツと健康を科学する",
-     "詳細後日"
-    ],
-    [
-     "スポーツ社会学をひらく",
-     "詳細後日"
-    ],
-    [
      "アントレプレナーシップを科学する——起業を身近に考える",
      "詳細後日"
     ]
@@ -255,6 +243,108 @@
     [
      "shikumi-kenpogaku-back.jpg",
      "しくみが見える憲法学 表4"
+    ]
+   ]
+  },
+  "shikumi-keizai": {
+   "title": "しくみが見える経済学——身の回りから大局へ",
+   "tags": [],
+   "biblio": "米本　清・宇都宮　仁［編著］<br>A5判・並製・224ページ<br>本体価格2,200円（+税）<br>2027年2月刊行予定<br>ISBN：9784623101764",
+   "biblio_muted": false,
+   "description": "果物の値段はなぜ変わる？　景気が悪くなったら、政府に何ができる？　日々の買い物も国の経済政策も、じつは一つの大きなしくみにつながっています。本書は、需要と供給、消費者や企業の行動、市場の失敗といったミクロ経済学から、GDP、財政・金融政策、貿易や為替を扱うマクロ経済学まで、具体例と図を交えながらやさしく解説。初めて経済学を学ぶ学生はもちろん、経済ニュースを自分の頭で考えたい人にも役立つ入門書です。さあ、身の回りの「なぜ？」から、社会全体を動かす経済のしくみを見渡してみましょう。",
+   "buy": [
+    {
+     "href": "https://www.minervashobo.co.jp/book/b681736.html",
+     "primary": true,
+     "label": "ミネルヴァ書房"
+    },
+    {
+     "href": "https://www.amazon.co.jp/dp/4623101762",
+     "primary": false,
+     "label": "Amazon"
+    },
+    {
+     "href": "https://books.rakuten.co.jp/rb/18928058/",
+     "primary": false,
+     "label": "楽天ブックス"
+    },
+    {
+     "href": "https://www.hanmoto.com/bd/isbn/9784623101764",
+     "primary": false,
+     "label": "版元ドットコム"
+    }
+   ],
+   "covers": [
+    [
+     "shikumi-keizai-cover.jpg",
+     "しくみが見える経済学 表1"
+    ],
+    [
+     "shikumi-keizai-back.jpg",
+     "しくみが見える経済学 表4"
+    ]
+   ]
+  },
+  "sports-shakaigaku": {
+   "title": "スポーツ社会学をひらく——教育・経済・政治から未来を問う",
+   "tags": [],
+   "biblio": "山田　明［編著］<br>A5判・並製・256ページ<br>本体価格2,400円（+税）<br>2027年2月刊行予定<br>ISBN：9784623102112",
+   "biblio_muted": false,
+   "description": "スポーツは、誰のためのものだろう。勝つことがすべて？　それとも自由に身体を動かす「遊び」？。本書は、暴力的指導、アスリートのキャリア、部活動の地域展開、スポーツの商業化、オリンピックとナショナリズムなどを取り上げ、教育・経済・政治の視点から現代スポーツを問い直します。さらに、障がい者スポーツやエクストリームスポーツ、ユニバーサルスポーツにも目を向け、その可能性を探ります。スポーツ社会学を学ぶ学生はもちろん、スポーツに関心をもつすべての人へ。さあ、これからのスポーツのかたちを考えてみましょう。",
+   "buy": [
+    {
+     "href": "https://www.minervashobo.co.jp/book/b682462.html",
+     "primary": true,
+     "label": "ミネルヴァ書房"
+    },
+    {
+     "href": "https://www.amazon.co.jp/dp/4623102114",
+     "primary": false,
+     "label": "Amazon"
+    },
+    {
+     "href": "https://books.rakuten.co.jp/rb/18931544/",
+     "primary": false,
+     "label": "楽天ブックス"
+    },
+    {
+     "href": "https://www.hanmoto.com/bd/isbn/9784623102112",
+     "primary": false,
+     "label": "版元ドットコム"
+    }
+   ]
+  },
+  "sports-kenko": {
+   "title": "スポーツと健康を科学する——こころ・からだ・社会から考える",
+   "tags": [],
+   "biblio": "佐藤　洋［編著］<br>A5判・並製・288ページ<br>本体価格2,400円（+税）<br>2027年3月刊行予定<br>ISBN：9784623101962",
+   "biblio_muted": false,
+   "description": "「健康」とは、病気でないこと？　ストレスと身体はどうつながる？　スポーツは誰にでも開かれている？　本書は、そんな問いを入り口に、こころ・からだ・社会からスポーツと健康を考える入門書です。ストレスマネジメント、子どもの発育、生活習慣病と運動、身体動作やトレーニング、けがの予防などを、研究や事例を交えてわかりやすく解説。さらに、パラスポーツ、ジェンダー、生涯スポーツにも目を向けます。初めて学ぶ学生はもちろん、健康や運動に関心をもつすべての人へ。さあ、自分の身体と暮らしを、科学の目で見つめ直してみましょう。",
+   "buy": [
+    {
+     "href": "https://www.minervashobo.co.jp/book/b682468.html",
+     "primary": true,
+     "label": "ミネルヴァ書房"
+    },
+    {
+     "href": "https://www.amazon.co.jp/dp/4623101967",
+     "primary": false,
+     "label": "Amazon"
+    },
+    {
+     "href": "https://www.hanmoto.com/bd/isbn/9784623101962",
+     "primary": false,
+     "label": "版元ドットコム"
+    }
+   ],
+   "covers": [
+    [
+     "sports-kenko-cover.jpg",
+     "スポーツと健康を科学する 表1"
+    ],
+    [
+     "sports-kenko-back.jpg",
+     "スポーツと健康を科学する 表4"
     ]
    ]
   },
