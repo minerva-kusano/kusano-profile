@@ -48,6 +48,8 @@ https://minerva-kusano.github.io/kusano-profile/
 - 台帳は `_src/data/music.json`。音源（mp3）はリポジトリ直下の `music/` に、Sunoからダウンロードしたまま置く。
 - mp3 は一切加工しない（埋め込みの情報を書き換えると、来歴署名 C2PA が無効になる）。生成時に sha256 で同一性を確かめている。
 - 置くのは最終版だけ（差し替えた旧版も履歴に残って容量を食う）。WAV は置かない。
+- 曲を差し替えるときは、新しい音源を日付つきの別名（例：`music/xxx-20261205.mp3`）で置き、仮置きで確認してもらう。本番に反映するときに、旧い音源と旧いジャケットをファイル一覧から消す（同じ名前で上書きすると、了解の前に本番の曲が変わってしまうため）。
+- サイトに出す曲名・ジャケットは台帳（music.json）で決める。mp3 の中の曲名が違っていても、mp3 は書き換えない。
 - 容量は音源全体で 500MB まで。50曲を超えたら見直す。
 - 歌詞は `python3 -I _src/lyrics_from_mp3.py music/xxx.mp3 > _src/content/music/xxx.txt` で作る。演奏指示の行（`[Intro - …]` など）は載せず、歌詞だけを載せる。
 - サイト上に「Suno」の名は出さない。トップの枠のクレジットは「AI-assisted generation」。個別ページ末尾のクレジットは、ライナーノーツ風の「Concept, Lyrics & Direction — 艸野」「Music & Artwork — in collaboration with AI」。

@@ -4,17 +4,26 @@
   {
    "slug": "honjitsu-no-gengoka",
    "title": "本日の言語化",
-   "kicker": "SOUND・2026.12.04.",
+   "kicker": "SOUND・2026.12.05.",
    "credit_short": "AI-assisted generation",
    "credits": [
-    ["Concept, Lyrics & Direction", "艸野"],
-    ["Music & Artwork", "in collaboration with AI"]
+    [
+     "Concept, Lyrics & Direction",
+     "艸野"
+    ],
+    [
+     "Music & Artwork",
+     "in collaboration with AI"
+    ]
    ],
-   "duration": 181.584,
-   "audio": "music/honjitsu-no-gengoka.mp3",
-   "audio_sha256": "e21acb8df3f58e9689267706e25cd3ed714b2c8772f3b39c980cbbf662b12b52",
-   "cover": "assets/img/music/honjitsu-no-gengoka.jpg",
-   "cover_size": [360, 360],
+   "duration": 163.224,
+   "audio": "music/honjitsu-no-gengoka-20261205.mp3",
+   "audio_sha256": "fc7803569cfb68c440ab6246ac215e20568e4333a23af5978c74028f75a57168",
+   "cover": "assets/img/music/honjitsu-no-gengoka-20261205.jpg",
+   "cover_size": [
+    360,
+    360
+   ],
    "cover_alt": "「本日の言語化」のジャケット",
    "lyrics": "music/honjitsu-no-gengoka.txt",
    "on_top": true
