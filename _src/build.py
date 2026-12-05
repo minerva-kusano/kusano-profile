@@ -145,6 +145,10 @@ IMG = {  # 旧ファイル名 → (新ファイル名, 幅, 高さ)
     'low-login-cover.jpg': ('law-login-cover.jpg', 520, 737),
     'low-login-back.jpg': ('law-login-back.jpg', 520, 737),
     'spiritual-capital.jpg': ('spiritual-capital.jpg', 520, 749),
+    'shikumi-kenpogaku-cover.jpg': ('shikumi-kenpogaku-cover.jpg', 520, 737),
+    'shikumi-kenpogaku-back.jpg': ('shikumi-kenpogaku-back.jpg', 520, 740),
+    'shikumi-hogaku-cover.jpg': ('shikumi-hogaku-cover.jpg', 520, 738),
+    'shikumi-hogaku-back.jpg': ('shikumi-hogaku-back.jpg', 520, 739),
 }
 
 
@@ -181,11 +185,11 @@ def tags(b):
 # 書籍の並びと区分（旧ページの順序のまま。区分「近刊」「シリーズ」は今回設けたもの）
 ORDER = {
     'published': ['mirai-shikou', 'shinka-shinrigaku'],
-    'soon': ['henyo-to-madoromi', 'law-login', 'spiritual-capital'],
+    'soon': ['henyo-to-madoromi', 'law-login', 'shikumi-hogaku', 'shikumi-kenpogaku', 'spiritual-capital'],
     'series': ['cultiva', 'mmc'],
 }
 GROUP = {s: g for g, ss in ORDER.items() for s in ss}
-SERIES_OF = {'law-login': 'cultiva'}
+SERIES_OF = {'law-login': 'cultiva', 'shikumi-hogaku': 'cultiva', 'shikumi-kenpogaku': 'cultiva'}
 
 
 def status_label(slug, short=True):
@@ -505,7 +509,7 @@ def build_books():
 
     up = [('books/', T['works'])]
     R = '../../'
-    for slug in ('mirai-shikou', 'shinka-shinrigaku', 'henyo-to-madoromi', 'law-login', 'spiritual-capital'):
+    for slug in ORDER['published'] + ORDER['soon']:
         b = BOOKS[slug]
         dual = len(b['covers']) > 1
         covers = ''.join(img(R, o, a, lazy=False) for o, a in b['covers'])
@@ -577,7 +581,7 @@ def build_books():
 <section class="part" id="volumes">
 <h2>{NEW['volumes']}</h2>
 <ul class="booklist">
-{book_li(R, 'law-login', '../law-login/').replace(f'<span class="series-of">{b["title"]}</span>', '')}
+{chr(10).join(book_li(R, s, f'../{s}/').replace(f'<span class="series-of">{b["title"]}</span>', '') for s in ORDER['soon'] if SERIES_OF.get(s) == 'cultiva')}
 </ul>
 <ul class="booklist compact">
 {later_list().replace(f'<span class="series-of">{b["title"]}</span>', '')}

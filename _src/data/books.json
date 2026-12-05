@@ -120,14 +120,6 @@
    ],
    "later": [
     [
-     "しくみが見える憲法学——日常の憲法問題を掘り起こす",
-     "詳細後日"
-    ],
-    [
-     "しくみが見える法学——くらしに法を透かし見る",
-     "詳細後日"
-    ],
-    [
      "しくみが見える企業法——会社に関するルールとは",
      "詳細後日"
     ],
@@ -186,6 +178,84 @@
      "primary": false,
      "label": "版元ドットコム"
     }
+   ]
+  },
+  "shikumi-hogaku": {
+   "title": "しくみが見える法学――くらしに法を透かし見る",
+   "tags": [],
+   "biblio": "大林啓吾・手塚崇聡［編著］<br>A5判・並製・336ページ<br>本体価格2,400円（+税）<br>ISBN：9784623101740",
+   "biblio_muted": false,
+   "description": "コンビニで朝ごはんを買う、アルバイトに行く、青信号を渡る――何気ない一日にも、法は網の目のように張りめぐらされています。本書は、優先座席と道徳、学食の「大盛」と法解釈、口約束と契約、フリーランスと労働法、クレジットカードとクーリングオフ、学園祭の演奏と著作権などの身近なトピックをCASEとして取り上げ、法のしくみを基礎から解き明かします。初めて法を学ぶすべての人のための入門書です。さあ、法というメガネで、くらしを透かし見てみましょう。",
+   "buy": [
+    {
+     "href": "https://www.minervashobo.co.jp/book/b681286.html",
+     "primary": true,
+     "label": "ミネルヴァ書房"
+    },
+    {
+     "href": "https://www.amazon.co.jp/dp/4623101746",
+     "primary": false,
+     "label": "Amazon"
+    },
+    {
+     "href": "https://books.rakuten.co.jp/rb/18869108/",
+     "primary": false,
+     "label": "楽天ブックス"
+    },
+    {
+     "href": "https://www.hanmoto.com/bd/isbn/9784623101740",
+     "primary": false,
+     "label": "版元ドットコム"
+    }
+   ],
+   "covers": [
+    [
+     "shikumi-hogaku-cover.jpg",
+     "しくみが見える法学 表1"
+    ],
+    [
+     "shikumi-hogaku-back.jpg",
+     "しくみが見える法学 表4"
+    ]
+   ]
+  },
+  "shikumi-kenpogaku": {
+   "title": "しくみが見える憲法学――日常の憲法問題を掘り起こす",
+   "tags": [],
+   "biblio": "大林啓吾・小林祐紀［編著］<br>A5判・並製・344ページ<br>本体価格2,400円（+税）<br>ISBN：9784623101733",
+   "biblio_muted": false,
+   "description": "「むずかしい」「堅苦しい」と思われがちな憲法。けれども、学校や職場、家族やネットの世界など、日常のあちこちに憲法問題は埋もれています。本書は、校則と自己決定権、国歌斉唱と思想・良心の自由、ブログ小説と表現の自由、同性婚と婚姻の自由、ブラックバイトと労働基本権、１票の較差、集団的自衛権などの多彩なトピックをCASEとして取り上げ、人権から統治のしくみまでを案内します。法学部生はもちろん、教職課程や教養科目で憲法を学ぶ学生にも役立つ入門書です。さあ、身近な憲法問題を掘り起こしてみましょう。",
+   "buy": [
+    {
+     "href": "https://www.minervashobo.co.jp/book/b681287.html",
+     "primary": true,
+     "label": "ミネルヴァ書房"
+    },
+    {
+     "href": "https://www.amazon.co.jp/dp/4623101738",
+     "primary": false,
+     "label": "Amazon"
+    },
+    {
+     "href": "https://books.rakuten.co.jp/rb/18869107/",
+     "primary": false,
+     "label": "楽天ブックス"
+    },
+    {
+     "href": "https://www.hanmoto.com/bd/isbn/9784623101733",
+     "primary": false,
+     "label": "版元ドットコム"
+    }
+   ],
+   "covers": [
+    [
+     "shikumi-kenpogaku-cover.jpg",
+     "しくみが見える憲法学 表1"
+    ],
+    [
+     "shikumi-kenpogaku-back.jpg",
+     "しくみが見える憲法学 表4"
+    ]
    ]
   },
   "spiritual-capital": {
