@@ -403,3 +403,5 @@ img{height:auto}
 .card .cv:has(.cv-none){background:transparent;border:1px dashed #c8c4bc;box-shadow:none}
 .booklist .th-none{display:block;aspect-ratio:200/286;border:1px dashed #c8c4bc}
 .cards{flex-wrap:wrap;row-gap:1.3rem}
+/* 押せない販売ボタン（未登録・未確認） */
+.book-buy .buy-btn.is-off{color:#b5b1aa;border:1px dashed #d6d2cb;background:transparent;cursor:default;pointer-events:none}

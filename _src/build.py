@@ -63,6 +63,7 @@ NEW = {
     'page_writing': '文章と記録',
     'back_books': '← 担当書籍の一覧へ',
     'no_cover': '書影準備中',
+    'buy_off': '準備中',
     'back_to': '← {}',
     'title_suffix': '｜草野善太｜書籍編集者ポートフォリオ',
     'desc': {
@@ -153,6 +154,8 @@ IMG = {  # 旧ファイル名 → (新ファイル名, 幅, 高さ)
     'shikumi-keizai-back.jpg': ('shikumi-keizai-back.jpg', 520, 738),
     'sports-kenko-cover.jpg': ('sports-kenko-cover.jpg', 520, 738),
     'sports-kenko-back.jpg': ('sports-kenko-back.jpg', 520, 737),
+    'sports-shakaigaku.gif': ('sports-shakaigaku.gif', 200, 283),
+    'entrepreneurship-cover.jpg': ('entrepreneurship-cover.jpg', 520, 737),
     'shikumi-hogaku-back.jpg': ('shikumi-hogaku-back.jpg', 520, 739),
 }
 
@@ -191,11 +194,11 @@ def tags(b):
 ORDER = {
     'published': ['mirai-shikou', 'shinka-shinrigaku'],
     'soon': ['henyo-to-madoromi', 'law-login', 'shikumi-hogaku', 'shikumi-kenpogaku',
-             'shikumi-keizai', 'sports-shakaigaku', 'spiritual-capital', 'sports-kenko'],
+             'shikumi-keizai', 'sports-shakaigaku', 'spiritual-capital', 'sports-kenko', 'entrepreneurship'],
     'series': ['cultiva', 'mmc'],
 }
 GROUP = {s: g for g, ss in ORDER.items() for s in ss}
-SERIES_OF = {s: 'cultiva' for s in ('law-login', 'shikumi-hogaku', 'shikumi-kenpogaku', 'shikumi-keizai', 'sports-shakaigaku', 'sports-kenko')}
+SERIES_OF = {s: 'cultiva' for s in ('law-login', 'shikumi-hogaku', 'shikumi-kenpogaku', 'shikumi-keizai', 'sports-shakaigaku', 'sports-kenko', 'entrepreneurship')}
 
 
 def status_label(slug, short=True):
@@ -495,8 +498,12 @@ def later_list():
 
 
 def buy(b):
-    return '<div class="book-buy">\n' + '\n'.join(
-        f'<a href="{x["href"]}" class="buy-btn{" primary" if x["primary"] else ""}" target="_blank" rel="noopener">{x["label"]}</a>' for x in b['buy']) + '\n</div>'
+    # active が false のボタン（未登録・未確認の販売先）は押せない形で置く
+    def one(x):
+        if x.get('active', True) and x['href']:
+            return f'<a href="{x["href"]}" class="buy-btn{" primary" if x["primary"] else ""}" target="_blank" rel="noopener">{x["label"]}</a>'
+        return f'<span class="buy-btn is-off" aria-disabled="true" title="{NEW["buy_off"]}">{x["label"]}</span>'
+    return '<div class="book-buy">\n' + '\n'.join(one(x) for x in b['buy']) + '\n</div>'
 
 
 def build_books():
