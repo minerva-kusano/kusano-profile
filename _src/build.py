@@ -205,14 +205,14 @@ ORDER = {
 GROUP = {s: g for g, ss in ORDER.items() for s in ss}
 SERIES_OF = {s: 'cultiva' for s in ('law-login', 'shikumi-hogaku', 'shikumi-kenpogaku', 'shikumi-keizai', 'sports-shakaigaku', 'sports-kenko', 'entrepreneurship')}
 
-# 進行中のプロジェクト（2026年12月8日、草野さんの指定）。名前・種別・順番は草野さんの言葉どおり。
+# 進行中のプロジェクト（2026年12月8日、草野さんの指定）。トップの「現在、企画として関心がある主題」の欄は同日、草野さんの指示で削除した。名前・種別・順番は草野さんの言葉どおり。
 # page があるものだけリンクにする。趣旨の文は草野さんが検討中なので、まだ載せない（届いたら 'about' に入れる）。
 # 未発表の企画名は出さない（「入門の次の本」に当たる企画の書名は伏せる）。
 PROJECTS = [
     {'key': 'koe', 'name': '〈声〉論', 'kind': '批評・翻訳・入門書'},
     {'key': 'mmc', 'name': None, 'kind': '翻訳書', 'page': 'mmc'},          # name が None なら books.json の書名
     {'key': 'cultiva', 'name': None, 'kind': '入門教科書', 'page': 'cultiva'},
-    {'key': 'nyumon-no-tsugi', 'name': '入門の次の本', 'kind': '独学書'},
+    {'key': 'nyumon-no-tsugi', 'name': '入門の次の本', 'kind': '中級書'},
     {'key': 'shukyo', 'name': '宗教研究の見取り図', 'kind': '概説書'},
 ]
 PROJECT_OF = {'spiritual-capital': 'shukyo'}   # シリーズに属さない本のプロジェクト
@@ -786,14 +786,12 @@ def build_top():
 </div>
 </div>
 
-{c('top/topics.html')}
-
 <section class="block" id="works">
 <h2 class="sect">{T['works']}</h2>
 <div class="block-body">
 <div class="shelf">
-{shelf(f'<span class="work-label soon">{NEW["label_soon"]}</span>', ORDER['soon'])}
 {shelf(f'<span class="work-label">{LABELS["published"]}</span>', ORDER['published'])}
+{shelf(f'<span class="work-label soon">{NEW["label_soon"]}</span>', ORDER['soon'])}
 </div>
 <div class="shelf-head"><span class="work-label series">{NEW['label_projects']}</span></div>
 <ul class="rows projects">
