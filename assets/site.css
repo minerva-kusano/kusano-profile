@@ -127,9 +127,6 @@ body .W .mt05{margin-top:0.5rem}
 body .W .bq{margin:1em 2em;font-style:italic;line-height:2;font-size:13px;color:#333}
 body .W .updated{font-size:11px;color:#999;margin-bottom:0.3rem}
 body .W .box{font-size:12.5px;line-height:1.9;color:#555;margin-bottom:1.5rem;padding:0.8rem 1rem;background:#edecea;border-left:2px solid #1f5c20}
-body .W .topics{font-size:13px;line-height:2;color:#2a2a2a;margin-bottom:1.5rem}
-body .W .topics-title{font-family:'Shippori Mincho',serif;font-size:14px;font-weight:500;color:#1f5c20;margin-bottom:0.3rem}
-body .W .topics-note{font-size:11.5px;color:#888;margin-bottom:0.5rem}
 body .W .label-row{margin-bottom:0.4rem}
 body .W .label-row-2{margin-top:1.2rem;margin-bottom:0.4rem}
 body .W .others-prep{font-size:13px;color:#888;margin-top:1.2rem;margin-bottom:0.4rem}
@@ -405,3 +402,40 @@ img{height:auto}
 .cards{flex-wrap:wrap;row-gap:1.3rem}
 /* 押せない販売ボタン（未登録・未確認） */
 .book-buy .buy-btn.is-off{color:#b5b1aa;border:1px dashed #d6d2cb;background:transparent;cursor:default;pointer-events:none}
+
+/* ---- 担当書籍の棚とプロジェクト（2026年12月）----
+   近刊・刊行を一段ずつの横に送る棚にする。冊数が増えても高さは変わらない。
+   右端に次の表紙が半分ほど見切れる幅（スマホは3.5冊、PCは5.5冊）にして、続きがあることを見せる。
+   PC（マウス）では左右のボタンで送る。 */
+.shelf{display:block;margin-bottom:1.4rem}
+.shelf-group{width:auto}
+.shelf-group+.shelf-group{margin-top:1rem}
+.shelf-head{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.55rem}
+.shelf-head .work-label,.shelf-group .shelf-head .work-label{margin-bottom:0}
+.shelf-n{font-size:12px;color:#888}
+.shelf-arrows{margin-left:auto;display:none;gap:6px}
+@media (hover:hover) and (pointer:fine){.shelf-arrows{display:flex}}
+.shelf-group.no-scroll .shelf-arrows{display:none}
+.shelf-arrows button{width:28px;height:28px;border:1px solid #1f5c20;background:none;color:#1f5c20;font-size:17px;line-height:1;cursor:pointer;font-family:inherit;padding:0 0 2px}
+.shelf-arrows button:hover{background:#1f5c20;color:#fff}
+.shelf-arrows button:disabled{opacity:0.3;cursor:default;background:none;color:#1f5c20}
+.shelf-row{display:flex;gap:14px;overflow-x:auto;scroll-padding-inline:2px;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:2px 2px 12px;scrollbar-width:thin;scrollbar-color:#c8c4bc transparent}
+.shelf-row::after{content:'';flex:0 0 1px}
+.shelf-row>.card{flex:0 0 calc((100% - 70px) / 5.5);width:auto;min-width:0;scroll-snap-align:start}
+.shelf-row .card .bt{font-size:13px;word-break:auto-phrase;overflow-wrap:anywhere}
+.shelf-row .card .dt{display:block;font-size:11px;color:#777;line-height:1.5;margin-top:3px}
+.card-all .cv{display:flex;align-items:center;justify-content:center;background:transparent;border:1px dashed #c8c4bc;box-shadow:none;text-align:center;font-size:12px;color:#1f5c20;line-height:1.8}
+.card-all:hover .cv{border-color:#1f5c20}
+.rows .pk{font-family:'Noto Sans JP',sans-serif;font-size:11.5px;font-weight:400;color:#888;white-space:nowrap}
+.rows .nolink{display:flex;align-items:baseline;gap:8px;padding:0.55rem 0;color:#2a2a2a}
+.rows .nolink::before{content:'→';font-size:12px;flex-shrink:0;visibility:hidden}
+.nw{white-space:nowrap}
+/* 「進行中のプロジェクト」の見出し：ほかの区分ラベルより一回り大きく、白抜きの文字を太めにして読みやすく（12月8日、草野さんの指示） */
+.work-label.proj-label{font-size:13px;font-weight:500;letter-spacing:0.06em;padding:3px 11px;background:#3a3a3a}
+@media (max-width: 600px){
+  .shelf-row{gap:12px;margin-right:-1rem}
+  .shelf-row>.card{flex-basis:calc((100% - 36px) / 3.5)}
+  .shelf-row .card .bt{font-size:12.5px}
+  .rows.projects a{flex-wrap:wrap}
+  .rows.projects .note{flex-basis:100%;padding-left:20px;white-space:normal;margin-top:-0.3rem}
+}
