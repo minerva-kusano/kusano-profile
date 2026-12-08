@@ -550,7 +550,7 @@ def build_books():
                  + '\n'.join(book_li(R, s, f'{s}/') for s in ORDER['published']) + '\n</ul>')
     parts.append(f'<div class="label-row-2"><span class="work-label soon">{NEW["label_soon"]}</span></div>\n<ul class="booklist">\n'
                  + '\n'.join(book_li(R, s, f'{s}/') for s in ORDER['soon']) + '\n</ul>')
-    parts.append(f'<div class="label-row-2"><span class="work-label series">{NEW["label_projects"]}</span></div>\n<ul class="booklist projects">\n'
+    parts.append(f'<div class="label-row-2"><span class="work-label series proj-label">{NEW["label_projects"]}</span></div>\n<ul class="booklist projects">\n'
                  + '\n'.join(project_li(R, p['key']) for p in PROJECTS) + '\n</ul>')
     parts.append(f'<div class="label-row-2"><span class="work-label prep">{LABELS["prep"]}</span></div>\n<ul class="booklist compact">\n'
                  + later_list() + f'\n</ul>\n<p class="others-prep">{LABELS["others"]}</p>')
@@ -793,7 +793,7 @@ def build_top():
 {shelf(f'<span class="work-label">{LABELS["published"]}</span>', ORDER['published'])}
 {shelf(f'<span class="work-label soon">{NEW["label_soon"]}</span>', ORDER['soon'])}
 </div>
-<div class="shelf-head"><span class="work-label series">{NEW['label_projects']}</span></div>
+<div class="shelf-head"><span class="work-label series proj-label">{NEW['label_projects']}</span></div>
 <ul class="rows projects">
 {chr(10).join(project_row(p['key']) for p in PROJECTS)}
 </ul>
