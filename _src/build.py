@@ -97,6 +97,8 @@ NEW = {
     'shelf_prev': '前へ',
     'shelf_next': '次へ',
     'project_prefix': 'プロジェクト：',
+    # カルティヴァの案内画像の代替文（画像の中の文字を書き起こしたもの）
+    'cultiva_banner_alt': '新シリーズ　ミネルヴァ書房の大学テキスト　ミネルヴァ・カルティヴァ ライブラリー　知を耕す。自分がひらける。　2026年12月 刊行開始（シリーズ7冊の表紙）',
 }
 
 # ---------------------------------------------------------------- 小道具
@@ -161,6 +163,7 @@ IMG = {  # 旧ファイル名 → (新ファイル名, 幅, 高さ)
     'sports-kenko-cover.jpg': ('sports-kenko-cover.jpg', 520, 738),
     'sports-shakaigaku.gif': ('sports-shakaigaku.gif', 200, 283),
     'entrepreneurship-cover.jpg': ('entrepreneurship-cover.jpg', 520, 737),
+    'cultiva-banner.png': ('cultiva-banner.png', 1280, 670),   # 草野さん提供の案内画像（12月8日）。画素は受け取ったまま
     'shikumi-hogaku-back.jpg': ('shikumi-hogaku-back.jpg', 520, 739),
 }
 
@@ -623,6 +626,7 @@ def build_books():
     b = BOOKS['cultiva']
     body = f'''<article class="bookpage">
 {head(b['title'], status_label('cultiva') + tags(b))}
+<figure class="series-banner">{img(R, 'cultiva-banner.png', NEW['cultiva_banner_alt'], lazy=False)}</figure>
 <section class="part" id="concept">
 <h2>{T['concept']}</h2>
 <div class="prose">

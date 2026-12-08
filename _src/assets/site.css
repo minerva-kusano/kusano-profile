@@ -432,6 +432,9 @@ img{height:auto}
 .nw{white-space:nowrap}
 /* 「進行中のプロジェクト」の見出し：ほかの区分ラベルより一回り大きく、白抜きの文字を太めにして読みやすく（12月8日、草野さんの指示） */
 .work-label.proj-label{font-size:13px;font-weight:500;letter-spacing:0.06em;padding:3px 11px;background:#3a3a3a}
+/* シリーズのページの案内画像（カルティヴァ、12月8日） */
+.series-banner{margin:0 0 1.8rem}
+.series-banner img{display:block;width:100%;height:auto;border:1px solid #e2ddd3}
 @media (max-width: 600px){
   .shelf-row{gap:12px;margin-right:-1rem}
   .shelf-row>.card{flex-basis:calc((100% - 36px) / 3.5)}
