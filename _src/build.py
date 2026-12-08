@@ -67,7 +67,7 @@ NEW = {
     'back_to': '← {}',
     'title_suffix': '｜草野善太｜書籍編集者ポートフォリオ',
     'desc': {
-        'books/': '草野善太が編集を担当した書籍の一覧。刊行済みの本、近刊、シリーズ、準備中の企画。',
+        'books/': '草野善太が編集を担当した書籍の一覧。刊行済みの本、近刊、プロジェクト、準備中の企画。',
         'books/cultiva/': '教科書シリーズ〈ミネルヴァ・カルティヴァ ライブラリー〉のコンセプトノートと各巻。',
         'books/mmc/': '〈ミネルヴァ・モダンクラシックス叢書〉（全10巻、準備中）について。',
         'editing/': '書籍企画を考えるときの三つの軸（必然性・社会性・資産性）と、研修・道具づくり・刊行後の編集についての文章。',
@@ -90,6 +90,13 @@ NEW = {
     'play': '再生',
     'pause': '一時停止',
     'seek': '再生位置',
+    # 担当書籍の棚とプロジェクト（2026年12月8日）
+    'label_projects': 'プロジェクト',
+    'shelf_count': '{n}冊',
+    'shelf_all': 'すべての<br>担当書籍 →',
+    'shelf_prev': '前へ',
+    'shelf_next': '次へ',
+    'project_prefix': 'プロジェクト：',
 }
 
 # ---------------------------------------------------------------- 小道具
@@ -197,6 +204,19 @@ ORDER = {
 }
 GROUP = {s: g for g, ss in ORDER.items() for s in ss}
 SERIES_OF = {s: 'cultiva' for s in ('law-login', 'shikumi-hogaku', 'shikumi-kenpogaku', 'shikumi-keizai', 'sports-shakaigaku', 'sports-kenko', 'entrepreneurship')}
+
+# 進行中のプロジェクト（2026年12月8日、草野さんの指定）。名前・種別・順番は草野さんの言葉どおり。
+# page があるものだけリンクにする。趣旨の文は草野さんが検討中なので、まだ載せない（届いたら 'about' に入れる）。
+# 未発表の企画名は出さない（「入門の次の本」に当たる企画の書名は伏せる）。
+PROJECTS = [
+    {'key': 'koe', 'name': '〈声〉論', 'kind': '批評・翻訳・入門書'},
+    {'key': 'mmc', 'name': None, 'kind': '翻訳書', 'page': 'mmc'},          # name が None なら books.json の書名
+    {'key': 'cultiva', 'name': None, 'kind': '入門教科書', 'page': 'cultiva'},
+    {'key': 'nyumon-no-tsugi', 'name': '入門の次の本', 'kind': '独学書'},
+    {'key': 'shukyo', 'name': '宗教研究の見取り図', 'kind': '概説書'},
+]
+PROJECT_OF = {'spiritual-capital': 'shukyo'}   # シリーズに属さない本のプロジェクト
+SHELF_MAX = 12   # トップの棚に並べる上限（超えた分は一覧ページで見てもらう）
 
 
 def status_label(slug, short=True):
@@ -473,12 +493,22 @@ def build_editing():
 
 
 # ---------------------------------------------------------------- 担当書籍
-def book_li(R, slug, href):
+def project(key):
+    p = next(x for x in PROJECTS if x['key'] == key)
+    return dict(p, name=p['name'] or BOOKS[p['page']]['title'])
+
+
+def book_li(R, slug, href, over=None):
     b = BOOKS[slug]
     th = f'<span class="th">{img(R, b["covers"][0][0], b["covers"][0][1])}</span>' if b.get('covers') else ('<span class="th th-none"></span>' if 'biblio' in b and slug not in ('mmc',) and author(b) else '')
     so = f'<span class="series-of">{BOOKS[SERIES_OF[slug]]["title"]}</span>' if slug in SERIES_OF else ''
+    if slug in PROJECT_OF:
+        so = f'<span class="series-of">{project(PROJECT_OF[slug])["name"]}</span>'
+    if over:
+        so = f'<span class="series-of">{over}</span>'
     if author(b):
-        bib = '｜'.join(x for x in (author(b), date_line(b)) if x)
+        dl = date_line(b)
+        bib = '｜'.join(x for x in (author(b), f'<span class="nw">{dl}</span>' if dl else '') if x)
     elif slug == 'cultiva':
         bib = NEW['cultiva_note']
     else:
@@ -486,6 +516,14 @@ def book_li(R, slug, href):
     tg = f'<span class="book-tags">{tags(b)}</span>' if b['tags'] else ''
     return (f'<li><a href="{href}">{th}<span class="bd">{tg}{so}<span class="book-title-text">{b["title"]}</span>'
             f'<span class="bib">{bib}</span></span><span class="go">→</span></a></li>')
+
+
+def project_li(R, key):
+    p = project(key)
+    if p.get('page'):
+        return book_li(R, p['page'], f'{p["page"]}/', over=p['kind'])
+    return (f'<li><div class="plain"><span class="bd"><span class="series-of">{p["kind"]}</span>'
+            f'<span class="book-title-text">{p["name"]}</span></span></div></li>')
 
 
 def later_list():
@@ -512,8 +550,8 @@ def build_books():
                  + '\n'.join(book_li(R, s, f'{s}/') for s in ORDER['published']) + '\n</ul>')
     parts.append(f'<div class="label-row-2"><span class="work-label soon">{NEW["label_soon"]}</span></div>\n<ul class="booklist">\n'
                  + '\n'.join(book_li(R, s, f'{s}/') for s in ORDER['soon']) + '\n</ul>')
-    parts.append(f'<div class="label-row-2"><span class="work-label series">{NEW["label_series"]}</span></div>\n<ul class="booklist">\n'
-                 + '\n'.join(book_li(R, s, f'{s}/') for s in ORDER['series']) + '\n</ul>')
+    parts.append(f'<div class="label-row-2"><span class="work-label series">{NEW["label_projects"]}</span></div>\n<ul class="booklist projects">\n'
+                 + '\n'.join(project_li(R, p['key']) for p in PROJECTS) + '\n</ul>')
     parts.append(f'<div class="label-row-2"><span class="work-label prep">{LABELS["prep"]}</span></div>\n<ul class="booklist compact">\n'
                  + later_list() + f'\n</ul>\n<p class="others-prep">{LABELS["others"]}</p>')
     page('books/', T['works'], NEW['desc']['books/'], '\n'.join(parts), sec)
@@ -530,6 +568,8 @@ def build_books():
             ss = SERIES_OF[slug]
             series = f'\n  <p class="in-series">{NEW["series_prefix"]}<a href="../{ss}/">{BOOKS[ss]["title"]}</a></p>'
             crumbs = up + [(f'books/{ss}/', BOOKS[ss]['title'])]
+        if slug in PROJECT_OF:
+            series = f'\n  <p class="in-series">{NEW["project_prefix"]}{project(PROJECT_OF[slug])["name"]}</p>'
         hd = head(b['title'], status_label(slug) + tags(b)).replace('</h1>', '</h1>' + series)
         extra = ''
         if slug == 'mirai-shikou':
@@ -699,12 +739,35 @@ def build_writing():
 
 # ---------------------------------------------------------------- トップ
 def card(slug):
+    # 棚の1冊：表紙・書名・日付だけ（副題・著者は一覧ページと書籍ページに載っている）
     b = BOOKS[slug]
     main, sub = split_title(b['title'])
     cv = img("", *b['covers'][0]) if b.get('covers') else f'<span class="cv-none">{NEW["no_cover"]}</span>'
-    bs = f'<span class="bs">{sub}</span>' if sub else ''
-    ba = '<br>'.join(x for x in (author(b), date_line(b)) if x)
-    return f'<a class="card" href="books/{slug}/"><span class="cv">{cv}</span><span class="bt">{main}</span>{bs}<span class="ba">{ba}</span></a>'
+    dl = date_line(b)
+    # 日付は「2026年12月22日」と「発売」（「刊行予定」）の間でだけ折る（文字はそのまま）
+    dl = re.sub(r'^(.*?)(発売|刊行予定)$', r'<span class="nw">\1</span><wbr><span class="nw">\2</span>', dl)
+    return (f'<a class="card" href="books/{slug}/"><span class="cv">{cv}</span><span class="bt">{main}</span>'
+            + (f'<span class="dt">{dl}</span>' if dl else '') + '</a>')
+
+
+def shelf(label, slugs):
+    # 横に送る棚。右端に次の表紙が見切れる幅にしてある。PCでは左右のボタンで送る
+    cards = ''.join(card(s) for s in slugs[:SHELF_MAX])
+    return f'''<div class="shelf-group">
+<div class="shelf-head">{label}<span class="shelf-n">{NEW['shelf_count'].format(n=len(slugs))}</span><span class="shelf-arrows"><button type="button" class="shelf-prev" aria-label="{NEW['shelf_prev']}">‹</button><button type="button" class="shelf-next" aria-label="{NEW['shelf_next']}">›</button></span></div>
+<div class="shelf-row">{cards}<a class="card card-all" href="books/"><span class="cv"><span>{NEW['shelf_all']}</span></span></a></div>
+</div>'''
+
+
+def project_row(key):
+    p = project(key)
+    # 名前と種別の間は改行できる全角より狭いアキ（U+2002）。折り返したとき種別が字下げされないように
+    t = f'<span class="t">{p["name"]}\u2002<span class="pk">{p["kind"]}</span></span>'
+    if p.get('page'):
+        b = BOOKS[p['page']]
+        note = NEW['cultiva_note'] if p['page'] == 'cultiva' else b['biblio'].split('<br>')[0]
+        return f'<li><a href="books/{p["page"]}/">{t}<span class="note">{note}</span></a></li>'
+    return f'<li><div class="nolink">{t}</div></li>'
 
 
 def build_top():
@@ -729,19 +792,12 @@ def build_top():
 <h2 class="sect">{T['works']}</h2>
 <div class="block-body">
 <div class="shelf">
-<div class="shelf-group">
-<div><span class="work-label">{LABELS['published']}</span></div>
-<div class="cards">{''.join(card(s) for s in ORDER['published'])}</div>
+{shelf(f'<span class="work-label soon">{NEW["label_soon"]}</span>', ORDER['soon'])}
+{shelf(f'<span class="work-label">{LABELS["published"]}</span>', ORDER['published'])}
 </div>
-<div class="shelf-group">
-<div><span class="work-label soon">{NEW['label_soon']}</span></div>
-<div class="cards">{''.join(card(s) for s in ORDER['soon'])}</div>
-</div>
-</div>
-<div><span class="work-label series">{NEW['label_series']}</span></div>
-<ul class="rows">
-{row('books/cultiva/', BOOKS['cultiva']['title'], note=NEW['cultiva_note'])}
-{row('books/mmc/', BOOKS['mmc']['title'], note=BOOKS['mmc']['biblio'].split('<br>')[0])}
+<div class="shelf-head"><span class="work-label series">{NEW['label_projects']}</span></div>
+<ul class="rows projects">
+{chr(10).join(project_row(p['key']) for p in PROJECTS)}
 </ul>
 <p class="more"><a href="books/">{NEW['all_books']}</a></p>
 </div>

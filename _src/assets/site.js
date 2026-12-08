@@ -105,3 +105,26 @@ function toggleAll(btn){
     paint();
   });
 })();
+
+/* ---- 担当書籍の棚（2026年12月）----
+   PC（マウス）で棚を左右に送るボタン。端まで来たらそちらのボタンを薄くする。
+   送る必要がない（全部見えている）棚ではボタンを出さない。 */
+(function(){
+  document.querySelectorAll('.shelf-group').forEach(function(g){
+    var row = g.querySelector('.shelf-row'), prev = g.querySelector('.shelf-prev'), next = g.querySelector('.shelf-next');
+    if (!row || !prev || !next) return;
+    function update(){
+      var max = row.scrollWidth - row.clientWidth;
+      g.classList.toggle('no-scroll', max <= 1);
+      prev.disabled = row.scrollLeft <= 4;
+      next.disabled = row.scrollLeft >= max - 4;
+    }
+    function go(d){ row.scrollBy({left: d * Math.max(row.clientWidth * 0.8, 120), behavior: 'smooth'}); }
+    prev.addEventListener('click', function(){ go(-1); });
+    next.addEventListener('click', function(){ go(1); });
+    row.addEventListener('scroll', update, {passive: true});
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    update();
+  });
+})();
