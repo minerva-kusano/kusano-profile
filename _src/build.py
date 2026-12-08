@@ -91,7 +91,7 @@ NEW = {
     'pause': '一時停止',
     'seek': '再生位置',
     # 担当書籍の棚とプロジェクト（2026年12月8日）
-    'label_projects': 'プロジェクト',
+    'label_projects': '進行中のプロジェクト',   # 見出しの文言は草野さんの指定（12月8日）
     'shelf_count': '{n}冊',
     'shelf_all': 'すべての<br>担当書籍 →',
     'shelf_prev': '前へ',
