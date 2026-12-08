@@ -97,6 +97,7 @@ NEW = {
     'shelf_prev': '前へ',
     'shelf_next': '次へ',
     'project_prefix': 'プロジェクト：',
+    'cultiva_butaiura_alt': '編集後記　編集の舞台裏　このシリーズができるまで　ミネルヴァ・カルティヴァ ライブラリー',
     # カルティヴァの案内画像の代替文（画像の中の文字を書き起こしたもの）
     'cultiva_banner_alt': '新シリーズ　ミネルヴァ書房の大学テキスト　ミネルヴァ・カルティヴァ ライブラリー　知を耕す。自分がひらける。　2026年12月 刊行開始（シリーズ7冊の表紙）',
 }
@@ -163,7 +164,8 @@ IMG = {  # 旧ファイル名 → (新ファイル名, 幅, 高さ)
     'sports-kenko-cover.jpg': ('sports-kenko-cover.jpg', 520, 738),
     'sports-shakaigaku.gif': ('sports-shakaigaku.gif', 200, 283),
     'entrepreneurship-cover.jpg': ('entrepreneurship-cover.jpg', 520, 737),
-    'cultiva-banner.png': ('cultiva-banner.png', 1280, 670),   # 草野さん提供の案内画像（12月8日）。画素は受け取ったまま
+    'cultiva-banner.png': ('cultiva-banner.png', 1280, 670),
+    'cultiva-butaiura.png': ('cultiva-butaiura.png', 1280, 670),   # 「編集の舞台裏」の扉画像（草野さん提供、12月8日）。画素は受け取ったまま   # 草野さん提供の案内画像（12月8日）。画素は受け取ったまま
     'shikumi-hogaku-back.jpg': ('shikumi-hogaku-back.jpg', 520, 739),
 }
 
@@ -632,6 +634,15 @@ def build_books():
 <div class="prose">
 {c('books/cultiva.concept.html')}
 </div>
+<details class="afterword series-making" id="butaiura">
+<summary><span class="aw-arrow">▶</span>{T['cultiva_butaiura']}</summary>
+<div class="afterword-body">
+<figure class="aw-figure">{img(R, 'cultiva-butaiura.png', NEW['cultiva_butaiura_alt'])}</figure>
+<div class="prose mincho">
+{c('books/cultiva.butaiura.html')}
+</div>
+</div>
+</details>
 </section>
 <section class="part" id="volumes">
 <h2>{NEW['volumes']}</h2>
