@@ -450,3 +450,25 @@ details.series-making[open]>summary{border-bottom:1px dotted #e2ddd3;margin-bott
   .rows.projects a{flex-wrap:wrap}
   .rows.projects .note{flex-basis:100%;padding-left:20px;white-space:normal;margin-top:-0.3rem}
 }
+
+/* ---- モダンクラシックスの扉（2026年12月15日）----
+   パンフレット・プレスリリースの表紙の写真と組み方（暗い地、白い明朝、白地の札）を借り、
+   具体的な情報は載せずに叢書名と「準備中」だけを置く。叢書名は写真左の暗い柱の上に縦組み。
+   スマホ（4:5、写真全体）とPC（3:2の切り抜き）で写真を出し分ける。 */
+.mmc-hero{position:relative;margin:0 0 1.8rem;background:#1C1E24;color:#fff;overflow:hidden;aspect-ratio:3/2;isolation:isolate}
+.mmc-hero picture,.mmc-hero img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mmc-hero img{object-fit:cover;object-position:center}
+.mmc-hero::after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(16,17,21,0.5) 0%,rgba(16,17,21,0.18) 34%,rgba(16,17,21,0) 60%),linear-gradient(180deg,rgba(16,17,21,0.35) 0%,rgba(16,17,21,0) 18%)}
+.mh-text{position:absolute;inset:0;z-index:1;padding:20px 28px 26px;display:flex;flex-direction:column;font-family:'Shippori Mincho',serif}
+.mh-strip{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid rgba(255,255,255,0.85);padding-bottom:9px;font-family:'Noto Sans JP',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.12em;text-shadow:0 0 8px rgba(0,0,0,0.7)}
+.mh-name{margin:22px 0 0;align-self:flex-start;writing-mode:vertical-rl;font-size:29px;line-height:1.45;font-weight:800;letter-spacing:0.08em;text-shadow:0 0 14px rgba(0,0,0,0.75)}
+.mh-foot{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.mh-en{font-family:'Noto Sans JP',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.22em;text-shadow:0 0 10px rgba(0,0,0,0.85)}
+.mh-box{background:#fff;color:#30374C;font-size:34px;line-height:1.35;font-weight:800;padding:0 12px 0 14px;letter-spacing:0.12em}
+@media (max-width: 600px){
+  .mmc-hero{aspect-ratio:4/5;margin-bottom:1.5rem}
+  .mh-text{padding:16px 16px 18px}
+  .mh-strip{font-size:10px;letter-spacing:0.08em;flex-wrap:wrap;row-gap:2px}
+  .mh-name{margin-top:18px;font-size:23px}
+  .mh-box{font-size:28px}
+}
