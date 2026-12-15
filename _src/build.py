@@ -671,13 +671,14 @@ def build_books():
     # モダンクラシックス
     b = BOOKS['mmc']
     # 扉：パンフレットの表紙の写真に、叢書名と「準備中」だけを組む（スマホは写真全体、PCは3:2の切り抜き）
+    # 右上の刊行時期は書誌の2行目（「2027年秋～刊行開始（予定）」、草野さんの指定、12月15日）をそのまま使う
     hero = f'''<figure class="mmc-hero">
 <picture>
 <source media="(max-width: 600px)" srcset="{R}assets/img/mmc-hero-tall.jpg" width="716" height="895">
 <img src="{R}assets/img/mmc-hero-wide.jpg" width="1424" height="949" alt="{NEW['mmc_hero_alt']}">
 </picture>
 <div class="mh-text">
-<div class="mh-strip"><span>{NEW['mmc_hero_en']}</span><span>{NEW['mmc_hero_kind']}</span></div>
+<div class="mh-strip"><span>{NEW['mmc_hero_en']}</span><span class="mh-right">{NEW['mmc_hero_kind']}<br>{b['biblio'].split('<br>')[1]}</span></div>
 <p class="mh-name">{'<br>'.join(NEW['mmc_hero_name'])}</p>
 <div class="mh-foot"><span class="mh-en">{NEW['mmc_hero_status_en']}</span><span class="mh-box">{NEW['mmc_hero_status']}</span></div>
 </div>
