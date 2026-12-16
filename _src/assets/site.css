@@ -476,3 +476,7 @@ details.series-making[open]>summary{border-bottom:1px dotted #e2ddd3;margin-bott
   .mh-copy{top:84px;left:18px;font-size:15px}
   .mh-status{left:16px;bottom:15px;font-size:10px;letter-spacing:0.2em}
 }
+
+/* 段落に分かれた紹介文（モダンクラシックスのコンセプトノート、12月16日） */
+.book-description p.para{margin:0 0 1.2em}
+.book-description p.para:last-child{margin-bottom:0}
