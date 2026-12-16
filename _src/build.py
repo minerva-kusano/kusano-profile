@@ -101,7 +101,8 @@ NEW = {
     # モダンクラシックスの扉（12月15日、16日にプレスリリースの最新の表紙に合わせて組み直し）。
     # 表紙の「翻訳叢書　全10巻　創刊」の「創刊」を「準備中」に替えた。具体的な情報（各巻・訳者・刊行月）は載せない
     'mmc_hero_en': 'Minerva Modern Classics',
-    'mmc_hero_kind': '翻訳叢書　全10巻　準備中',
+    'mmc_hero_kind': ['翻訳叢書', '全10巻', '準備中'],   # 語の間のアキはCSSで（PCは全角、スマホは半角。12月16日の指示）
+    'mmc_hero_status_en': 'IN PREPARATION',   # 左下（12月16日の指示）
     'mmc_hero_alt': '崩れたコンクリートの建物の内部。開口部の向こうに街が見え、白い壁を鳥の影が横切っている',
     # カルティヴァの案内画像の代替文（画像の中の文字を書き起こしたもの）
     'cultiva_banner_alt': '新シリーズ　ミネルヴァ書房の大学テキスト　ミネルヴァ・カルティヴァ ライブラリー　知を耕す。自分がひらける。　2026年12月 刊行開始（シリーズ7冊の表紙）',
@@ -670,7 +671,7 @@ def build_books():
     b = BOOKS['mmc']
     # 扉：プレスリリース1枚目の表紙（写真・左上の「翻訳叢書　全10巻　創刊」と英文の叢書名・右上の小さな行）を借り、
     # 「創刊」を「準備中」に、右上を刊行時期にした（スマホは写真全体、PCは4:3の切り抜き）。
-    # 右上の刊行時期は書誌の2行目（「2027年秋～刊行開始（予定）」、草野さんの指定、12月15日）をそのまま使う
+    # 右上の刊行時期は書誌の2行目（「2027年秋～刊行開始予定」、草野さんの指定、12月15日・16日）をそのまま使う
     # 左手前の柱の上に、叢書のコピー（草野さんの言葉、books.json の hero_copy）を表紙と同じく縦組みで重ねる（12月16日の指示）
     hero = f'''<figure class="mmc-hero">
 <picture>
@@ -679,8 +680,9 @@ def build_books():
 </picture>
 <div class="mh-text">
 <p class="mh-date">{b['biblio'].split('<br>')[1]}</p>
-<p class="mh-title"><span class="mh-kind">{NEW['mmc_hero_kind']}</span><span class="mh-en" lang="en">{NEW['mmc_hero_en']}</span></p>
+<p class="mh-title"><span class="mh-kind">{' '.join(f'<span>{w}</span>' for w in NEW['mmc_hero_kind'])}</span><span class="mh-en" lang="en">{NEW['mmc_hero_en']}</span></p>
 <p class="mh-copy">{b['hero_copy']}</p>
+<p class="mh-status" lang="en">{NEW['mmc_hero_status_en']}</p>
 </div>
 </figure>'''
     body = f'''<article class="bookpage">
