@@ -464,10 +464,12 @@ details.series-making[open]>summary{border-bottom:1px dotted #e2ddd3;margin-bott
 .mh-title{position:absolute;top:38px;left:28px;margin:0;display:flex;flex-direction:column;align-items:flex-start}
 .mh-kind{font-family:'Shippori Mincho',serif;font-size:17px;font-weight:700;line-height:1.4;letter-spacing:0.12em;white-space:nowrap}
 .mh-en{margin-top:4px;font-family:'Cormorant Garamond',serif;font-size:50px;font-weight:600;line-height:1;letter-spacing:0.01em;white-space:nowrap}
+.mh-copy{position:absolute;top:146px;left:30px;margin:0;writing-mode:vertical-rl;font-family:'Shippori Mincho',serif;font-size:18px;font-weight:700;line-height:1.7;letter-spacing:0.06em;text-shadow:0 0 10px rgba(0,0,0,0.7)}
 @media (max-width: 600px){
   .mmc-hero{aspect-ratio:4/5;margin-bottom:1.5rem}
   .mh-date{top:12px;right:16px;font-size:10.5px}
   .mh-title{top:32px;left:16px}
   .mh-kind{font-size:13px}
   .mh-en{margin-top:3px;font-size:31px}
+  .mh-copy{top:104px;left:18px;font-size:15px}
 }
