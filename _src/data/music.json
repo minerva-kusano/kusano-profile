@@ -19,10 +19,10 @@
    "duration": 163.224,
    "audio": "music/honjitsu-no-gengoka-20261205.mp3",
    "audio_sha256": "fc7803569cfb68c440ab6246ac215e20568e4333a23af5978c74028f75a57168",
-   "cover": "assets/img/music/honjitsu-no-gengoka.jpg",
+   "cover": "assets/img/music/honjitsu-no-gengoka-20261216.jpg",
    "cover_size": [
-    360,
-    360
+    480,
+    480
    ],
    "cover_alt": "「本日の言語化」のジャケット",
    "lyrics": "music/honjitsu-no-gengoka.txt",
