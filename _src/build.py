@@ -98,13 +98,11 @@ NEW = {
     'shelf_next': '次へ',
     'project_prefix': 'プロジェクト：',
     'cultiva_butaiura_alt': '編集後記　編集の舞台裏　このシリーズができるまで　ミネルヴァ・カルティヴァ ライブラリー',
-    # モダンクラシックスの扉（12月15日）。具体的な情報（刊行時期・巻数の内訳など）は載せない
-    'mmc_hero_en': 'MINERVA MODERN CLASSICS',
-    'mmc_hero_kind': '翻訳叢書｜ミネルヴァ書房',
-    'mmc_hero_name': ['ミネルヴァ・', 'モダンクラシックス'],
-    'mmc_hero_status': '準備中',
-    'mmc_hero_status_en': 'IN PREPARATION',
-    'mmc_hero_alt': '崩れたコンクリートの建物の内部。白い壁と床に、柱の長い影が斜めに伸びている',
+    # モダンクラシックスの扉（12月15日、16日にプレスリリースの最新の表紙に合わせて組み直し）。
+    # 表紙の「翻訳叢書　全10巻　創刊」の「創刊」を「準備中」に替えた。具体的な情報（各巻・訳者・刊行月）は載せない
+    'mmc_hero_en': 'Minerva Modern Classics',
+    'mmc_hero_kind': '翻訳叢書　全10巻　準備中',
+    'mmc_hero_alt': '崩れたコンクリートの建物の内部。開口部の向こうに街が見え、白い壁を鳥の影が横切っている',
     # カルティヴァの案内画像の代替文（画像の中の文字を書き起こしたもの）
     'cultiva_banner_alt': '新シリーズ　ミネルヴァ書房の大学テキスト　ミネルヴァ・カルティヴァ ライブラリー　知を耕す。自分がひらける。　2026年12月 刊行開始（シリーズ7冊の表紙）',
 }
@@ -173,9 +171,9 @@ IMG = {  # 旧ファイル名 → (新ファイル名, 幅, 高さ)
     'entrepreneurship-cover.jpg': ('entrepreneurship-cover.jpg', 520, 737),
     'cultiva-banner.png': ('cultiva-banner.png', 1280, 670),
     'cultiva-butaiura.png': ('cultiva-butaiura.png', 1280, 670),
-    # モダンクラシックスの扉の写真（草野さんのパンフレット・プレスリリースの表紙と同じ写真、12月15日）。
-    # 白黒の元写真 3366×4206 から、PC用に3:2で切り抜き、スマホ用に縮小した
-    'mmc-hero-wide.jpg': ('mmc-hero-wide.jpg', 1424, 949),
+    # モダンクラシックスの扉の写真（草野さんのプレスリリースの表紙と同じ、柱の長い影を消した版。12月16日差し替え）。
+    # 白黒の元写真 3366×4206 から、PC用に4:3で切り抜き（上端から330px）、スマホ用に全体を縮小した
+    'mmc-hero-wide.jpg': ('mmc-hero-wide.jpg', 1424, 1068),
     'mmc-hero-tall.jpg': ('mmc-hero-tall.jpg', 716, 895),   # 「編集の舞台裏」の扉画像（草野さん提供、12月8日）。画素は受け取ったまま   # 草野さん提供の案内画像（12月8日）。画素は受け取ったまま
     'shikumi-hogaku-back.jpg': ('shikumi-hogaku-back.jpg', 520, 739),
 }
@@ -316,7 +314,7 @@ gtag('config', '{GA_ID}');
 <meta name="twitter:image" content="{OGP}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:wght@600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{R}assets/site.css?v={CSS_V}">
 </head>
 <body>
@@ -670,17 +668,17 @@ def build_books():
 
     # モダンクラシックス
     b = BOOKS['mmc']
-    # 扉：パンフレットの表紙の写真に、叢書名と「準備中」だけを組む（スマホは写真全体、PCは3:2の切り抜き）
+    # 扉：プレスリリース1枚目の表紙（写真・左上の「翻訳叢書　全10巻　創刊」と英文の叢書名・右上の小さな行）を借り、
+    # 「創刊」を「準備中」に、右上を刊行時期にした（スマホは写真全体、PCは4:3の切り抜き）。
     # 右上の刊行時期は書誌の2行目（「2027年秋～刊行開始（予定）」、草野さんの指定、12月15日）をそのまま使う
     hero = f'''<figure class="mmc-hero">
 <picture>
 <source media="(max-width: 600px)" srcset="{R}assets/img/mmc-hero-tall.jpg" width="716" height="895">
-<img src="{R}assets/img/mmc-hero-wide.jpg" width="1424" height="949" alt="{NEW['mmc_hero_alt']}">
+<img src="{R}assets/img/mmc-hero-wide.jpg" width="1424" height="1068" alt="{NEW['mmc_hero_alt']}">
 </picture>
 <div class="mh-text">
-<div class="mh-strip"><span>{NEW['mmc_hero_en']}</span><span class="mh-right">{NEW['mmc_hero_kind']}<br>{b['biblio'].split('<br>')[1]}</span></div>
-<p class="mh-name">{'<br>'.join(NEW['mmc_hero_name'])}</p>
-<div class="mh-foot"><span class="mh-en">{NEW['mmc_hero_status_en']}</span><span class="mh-box">{NEW['mmc_hero_status']}</span></div>
+<p class="mh-date">{b['biblio'].split('<br>')[1]}</p>
+<p class="mh-title"><span class="mh-kind">{NEW['mmc_hero_kind']}</span><span class="mh-en" lang="en">{NEW['mmc_hero_en']}</span></p>
 </div>
 </figure>'''
     body = f'''<article class="bookpage">
