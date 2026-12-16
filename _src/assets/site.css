@@ -480,3 +480,6 @@ details.series-making[open]>summary{border-bottom:1px dotted #e2ddd3;margin-bott
 /* 段落に分かれた紹介文（モダンクラシックスのコンセプトノート、12月16日） */
 .book-description p.para{margin:0 0 1.2em}
 .book-description p.para:last-child{margin-bottom:0}
+/* モダンクラシックス：扉のすぐ下にコンセプトノート、書誌はその後ろ（12月16日） */
+.mmc-hero + .book-description{border-top:none;padding-top:0;margin-top:0}
+.book-description + .book-biblio{margin-top:1.4rem;padding-top:1rem;border-top:1px dotted #ddd8d0}
