@@ -225,7 +225,7 @@ SERIES_OF = {s: 'cultiva' for s in ('law-login', 'shikumi-hogaku', 'shikumi-kenp
 # 未発表の企画名は出さない（「入門の次の本」に当たる企画の書名は伏せる）。
 PROJECTS = [
     {'key': 'koe', 'name': '〈声〉論', 'kind': '批評・翻訳・入門書'},
-    {'key': 'mmc', 'name': None, 'kind': '翻訳書', 'page': 'mmc'},          # name が None なら books.json の書名
+    {'key': 'mmc', 'name': None, 'kind': '翻訳叢書', 'page': 'mmc'},        # name が None なら books.json の書名（MMCは12月17日に英文名「Minerva Modern Classics」へ。種別も「翻訳叢書」に）
     {'key': 'cultiva', 'name': None, 'kind': '入門教科書', 'page': 'cultiva'},
     {'key': 'nyumon-no-tsugi', 'name': '入門の次の本', 'kind': '中級書'},
     {'key': 'shukyo', 'name': '宗教研究の見取り図', 'kind': '概説書'},
