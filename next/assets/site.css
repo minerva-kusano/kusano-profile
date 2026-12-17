@@ -472,12 +472,12 @@ details.series-making[open]>summary{border-bottom:1px dotted #e2ddd3;margin-bott
   .mh-date{top:13px;right:16px;font-size:10.5px;line-height:16px}
   .mh-title{top:13px;left:16px}
   .mh-kind{gap:0.5em;font-size:11.5px;line-height:16px;letter-spacing:0.08em}
-  .mh-en{margin-top:calc(9px - 2mm);font-size:31px}
+  .mh-en{margin-top:9px;font-size:31px}
   .mh-copy{top:84px;left:18px;font-size:15px}
   .mh-status{left:16px;bottom:15px;font-size:10px;letter-spacing:0.2em}
 }
 
-/* 扉の英文名は12月17日に2mm上げた（margin-top の「- 2mm」） */
+/* 扉の英文名は12月17日にPCだけ2mm上げた（margin-top の「- 2mm」）。スマホは元の位置のまま */
 /* 段落に分かれた紹介文（モダンクラシックスのコンセプトノート、12月16日） */
 .book-description p.para{margin:0 0 1.2em}
 .book-description p.para:last-child{margin-bottom:0}
