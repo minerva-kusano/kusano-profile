@@ -211,10 +211,11 @@ def tags(b):
 
 
 # 書籍の並びと区分（旧ページの順序のまま。区分「近刊」「シリーズ」は今回設けたもの）
+# 刊行は新しい順。2026年12月22日刊行の4冊は、12月21日に草野さんの指示で近刊から刊行へ移した（4冊の順は近刊のときのまま）。
 ORDER = {
-    'published': ['mirai-shikou', 'shinka-shinrigaku'],
-    'soon': ['henyo-to-madoromi', 'law-login', 'shikumi-hogaku', 'shikumi-kenpogaku',
-             'shikumi-keizai', 'sports-shakaigaku', 'spiritual-capital', 'sports-kenko', 'entrepreneurship'],
+    'published': ['henyo-to-madoromi', 'law-login', 'shikumi-hogaku', 'shikumi-kenpogaku',
+                  'mirai-shikou', 'shinka-shinrigaku'],
+    'soon': ['shikumi-keizai', 'sports-shakaigaku', 'spiritual-capital', 'sports-kenko', 'entrepreneurship'],
     'series': ['cultiva', 'mmc'],
 }
 GROUP = {s: g for g, ss in ORDER.items() for s in ss}
@@ -657,7 +658,7 @@ def build_books():
 <section class="part" id="volumes">
 <h2>{NEW['volumes']}</h2>
 <ul class="booklist">
-{chr(10).join(book_li(R, s, f'../{s}/').replace(f'<span class="series-of">{b["title"]}</span>', '') for s in ORDER['soon'] if SERIES_OF.get(s) == 'cultiva')}
+{chr(10).join(book_li(R, s, f'../{s}/').replace(f'<span class="series-of">{b["title"]}</span>', '') for s in ORDER['published'] + ORDER['soon'] if SERIES_OF.get(s) == 'cultiva')}
 </ul>
 <ul class="booklist compact">
 {later_list().replace(f'<span class="series-of">{b["title"]}</span>', '')}
