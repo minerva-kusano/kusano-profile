@@ -814,6 +814,12 @@ def project_row(key):
     return f'<li><div class="nolink">{t}</div></li>'
 
 
+def photo_caption(title):
+    # 牛の写真のキャプション（12月27日、草野さんの指示）。題の文字はそのまま、「——」の前で行を分けるだけ
+    main, sub = title.split('——', 1)
+    return f'<span class="pc-t">{main}</span><span class="pc-s">——{sub}</span>'
+
+
 def build_top():
     box = ext(c('top/box.html'))
     witems = writing_items()
@@ -825,7 +831,10 @@ def build_top():
 {''.join(track_block(t, '') for t in MUSIC if t.get('on_top'))}
 </div>
 <div class="profile-card">
+<figure class="profile-fig">
 <div class="profile-img"><img src="assets/img/profile.jpg" alt="草野善太" width="800" height="535"></div>
+<figcaption><a href="about/ushi/">{photo_caption(T['ushi'])}</a></figcaption>
+</figure>
 {c('top/profile-table.html')}
 </div>
 </div>
