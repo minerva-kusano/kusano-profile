@@ -501,3 +501,9 @@ details.series-making[open]>summary{border-bottom:1px dotted #e2ddd3;margin-bott
   .profile-fig .pc-t{font-size:13px}
   .profile-fig .pc-s{font-size:11.5px}
 }
+
+/* 「忘年できません」：引用の出典の行と、担当した本の並び（2026年12月29日） */
+.prose p.bq-src{font-size:0.86em;color:#666;margin:-0.6em 1.7em 1.6em}
+.prose .book-lines{margin-bottom:1.6em}
+.prose .book-lines p{margin-bottom:0.35em;line-height:1.85;padding-left:1em;text-indent:-1em}
+@media (max-width: 600px){.prose p.bq-src{margin-left:0.95em;margin-right:0.95em}}

@@ -739,7 +739,7 @@ def build_about():
 
 
 # ---------------------------------------------------------------- 文章と記録
-FRAG = ['toritsugi', 'series-botsu', 'notre-dame', 'jagaimo']
+FRAG = ['bonen', 'toritsugi', 'series-botsu', 'notre-dame', 'jagaimo']
 FRAG_PLAIN = plain(T['fragments'])
 
 
