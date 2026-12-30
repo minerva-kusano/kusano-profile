@@ -507,3 +507,13 @@ details.series-making[open]>summary{border-bottom:1px dotted #e2ddd3;margin-bott
 .prose .book-lines{margin-bottom:1.6em}
 .prose .book-lines p{margin-bottom:0.35em;line-height:1.85;padding-left:1em;text-indent:-1em}
 @media (max-width: 600px){.prose p.bq-src{margin-left:0.95em;margin-right:0.95em}}
+
+/* トップ：曲と担当書籍のあいだの一行「2026年末のご挨拶　何名様ですか？」（2026年12月30日） */
+.greet{margin:-1.5rem 0 1.5rem;border-bottom:1px solid #d0ccc5}
+.greet a{display:flex;align-items:center;gap:14px;padding:0.95rem 0;text-decoration:none;color:#1a1a1a}
+.greet-tag{font-size:11px;line-height:1.7;letter-spacing:0.04em;color:#1f5c20;border:1px solid #1f5c20;padding:1px 8px;white-space:nowrap;flex-shrink:0}
+.greet-t{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:17px;font-weight:500;line-height:1.5}
+.greet-t::after{content:'\2192';font-family:'Noto Sans JP',sans-serif;font-size:13px;font-weight:400;color:#1f5c20;margin-left:0.6em}
+.greet a:hover .greet-t{color:#1f5c20}
+.greet a:focus-visible{outline:2px solid #1f5c20;outline-offset:2px}
+@media (max-width: 600px){.greet a{gap:12px}}
