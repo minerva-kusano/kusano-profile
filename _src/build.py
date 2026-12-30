@@ -820,6 +820,19 @@ def photo_caption(title):
     return f'<span class="pc-t">{main}</span><span class="pc-s">——{sub}</span>'
 
 
+# トップの、曲と担当書籍のあいだに置く一行（12月30日、草野さんの指示。札の文言も草野さん）
+# 外すときは None にする。札に年が入るので、題の末尾の（年）はここでは出さない
+GREETING = {'slug': 'bonen', 'tag': '2026年末のご挨拶'}
+
+
+def greeting():
+    if not GREETING:
+        return ''
+    t = re.sub(r'（\d{4}）$', '', T[GREETING['slug']])
+    return (f'<div class="greet"><a href="writing/{GREETING["slug"]}/"><span class="greet-tag">{GREETING["tag"]}</span>'
+            f'<span class="greet-t">{t}</span></a></div>\n')
+
+
 def build_top():
     box = ext(c('top/box.html'))
     witems = writing_items()
@@ -838,7 +851,7 @@ def build_top():
 {c('top/profile-table.html')}
 </div>
 </div>
-
+{greeting()}
 <section class="block" id="works">
 <h2 class="sect">{T['works']}</h2>
 <div class="block-body">
